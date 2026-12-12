@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>동글샘 · 새빛공예가</title>
+<meta name="description" content="놀이로 연결하고, 환경을 생각하며, 배움을 디자인합니다. 동글샘(새빛공예가, Lightweaver) — 환경·세계시민, 놀이·공동체, 융합공예·새활용, 교육콘텐츠 기획·개발.">
+<meta name="theme-color" content="#FDF9F5">
+<meta property="og:title" content="동글샘 · 새빛공예가 | 교육강사 · 교육기획자 · 교육 콘텐츠 개발자">
+<meta property="og:description" content="현장에서 만난 수업을, 다시 쓸 수 있는 교육 프로그램과 콘텐츠로 만드는 강사. 환경·세계시민, 놀이·공동체, 융합공예·새활용, 교육콘텐츠.">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+:root{
+  --cream:#FDF9F5; --white:#FFFFFF; --paper:#FFFDFB;
+  --peach-50:#FAF0E7; --peach-100:#F4E4D8;
+  --orange:#D96B43; --orange-700:#A94A28; --orange-tint:#FBEBE2; --orange-soft:#F6DED3;
+  --mint:#6FA39A; --mint-deep:#3F6E66; --mint-tint:#EAF2EF;
+  --coral:#D45D63; --coral-deep:#A83F46; --coral-tint:#FBE9EA;
+  --sage:#E8AE8C; --plum:#8C6A86; --plum-tint:#F3EDF2;
+  --ink:#262120; --ink-2:#4A403C; --sub:#6E625E; --faint:#9A8C86;
+  --line:rgba(212,101,67,.14); --line-2:rgba(212,101,67,.26);
+  --shadow-sm:0 1px 2px rgba(120,70,40,.04), 0 10px 24px -18px rgba(120,70,40,.20);
+  --shadow:0 2px 6px rgba(120,70,40,.05), 0 20px 44px -30px rgba(120,70,40,.26);
+  --r-lg:26px; --r:20px; --r-sm:14px; --r-xs:10px;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --display:"Hahmlet","Pretendard",serif;
+  --maxw:860px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --cream:#161211; --white:#211B18; --paper:#1C1715;
+    --peach-50:#251D19; --peach-100:#2E241F;
+    --orange:#E8845E; --orange-700:#F0A184; --orange-tint:#2C201B; --orange-soft:#3A2822;
+    --mint:#8FBDB4; --mint-deep:#A9D2CA; --mint-tint:#1D2825;
+    --coral:#E68A8F; --coral-deep:#F0AAAF; --coral-tint:#2A1E1F;
+    --sage:#E8AE8C; --plum:#BFA0B8; --plum-tint:#241E23;
+    --ink:#F4EDE8; --ink-2:#DCD1CA; --sub:#B6A8A1; --faint:#928580;
+    --line:rgba(232,132,94,.18); --line-2:rgba(232,132,94,.32);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3), 0 10px 24px -18px rgba(0,0,0,.6);
+    --shadow:0 2px 6px rgba(0,0,0,.35), 0 20px 44px -30px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--ink); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased; line-height:1.6;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+}
+@media (min-width:900px){ body{padding-bottom:40px} }
+a{color:inherit}
+img{max-width:100%; display:block}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 18px}
+
+/* header */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  background:var(--cream);
+  background:color-mix(in srgb, var(--cream) 88%, transparent);
+  backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex; align-items:center; gap:10px; height:60px; max-width:var(--maxw); margin:0 auto; padding:0 16px}
+.brandmark{width:34px;height:34px;border-radius:11px;object-fit:cover;box-shadow:var(--shadow-sm);flex:none}
+.brandtext{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brandtext b{font-size:15px;letter-spacing:-.02em}
+.brandtext span{font-size:11px;color:var(--sub);letter-spacing:.06em;text-transform:uppercase}
+.topbar .go-contact{
+  margin-left:auto;flex:none;font-size:12.5px;font-weight:700;color:#fff;background:var(--orange);
+  padding:8px 13px;border-radius:999px;text-decoration:none;box-shadow:var(--shadow-sm)
+}
+.topnav{display:none}
+@media (min-width:900px){
+  .topnav{display:flex;gap:4px;margin-left:auto;align-items:center}
+  .topnav button{
+    background:none;border:0;font:inherit;font-size:13.5px;color:var(--sub);
+    padding:8px 12px;border-radius:999px;cursor:pointer
+  }
+  .topnav button[aria-current="true"]{color:var(--orange-700);background:var(--orange-tint);font-weight:700}
+  .topbar .go-contact{margin-left:10px}
+}
+
+/* bottom tabs */
+.tabbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:40;
+  display:grid; grid-template-columns:repeat(5,1fr); gap:2px;
+  padding:7px 6px calc(7px + env(safe-area-inset-bottom));
+  background:var(--white);
+  background:color-mix(in srgb, var(--white) 94%, transparent);
+  backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+}
+@media (min-width:900px){ .tabbar{display:none} }
+.tabbar button{
+  background:none;border:0;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:5px 2px;color:var(--faint);font-size:10.5px;font-weight:600;cursor:pointer;border-radius:12px
+}
+.tabbar button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current="true"]{color:var(--orange)}
+
+/* views */
+.view{display:none;padding:18px 0 8px}
+.view.on{display:block}
+.eyebrow{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-700);font-weight:800;margin:0 0 8px}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.3}
+h2.sect{font-size:19px;margin:0 0 12px}
+.lead{color:var(--sub);font-size:14.5px;margin:10px 0 0}
+
+/* hero */
+.hero{padding:10px 0 4px}
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:16px 0 6px}
+  .hero .slogan{font-size:26px}
+  .strip{grid-template-rows:132px 132px;margin:0}
+}
+.hero-top{display:flex;align-items:center;gap:12px}
+.hero-logo{width:52px;height:52px;border-radius:16px;object-fit:cover;box-shadow:var(--shadow)}
+.slogan{font-family:var(--display);font-size:23px;line-height:1.5;font-weight:600;margin:14px 0 0;letter-spacing:-.01em}
+.slogan em{font-style:normal;color:var(--orange-700)}
+.identity{
+  margin:12px 0 0;font-size:15px;font-weight:700;color:var(--ink-2);
+  padding-left:12px;border-left:3px solid var(--orange-soft)
+}
+.role{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+.cta-row{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;
+  padding:12px 18px;border-radius:14px;border:1px solid transparent
+}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-ghost{background:var(--white);color:var(--ink);border-color:var(--line-2)}
+.strip{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:88px 88px;gap:8px;margin:18px 0 0}
+.strip figure{margin:0;border-radius:var(--r-sm);overflow:hidden;background:var(--peach-50);position:relative}
+.strip figure:first-child{grid-row:span 2}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:14px 9px 6px;font-size:10.5px;font-weight:700;color:#fff;
+  background:linear-gradient(to top,rgba(30,14,6,.62),rgba(30,14,6,0))
+}
+
+/* cards */
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+.pad{padding:16px}
+.grid{display:grid;gap:10px;align-items:start}
+@media (min-width:760px){ .grid.two{grid-template-columns:1fr 1fr} .grid.three{grid-template-columns:1fr 1fr 1fr} }
+
+.field-card{position:relative;overflow:hidden;padding:16px 16px 14px}
+.field-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent)}
+.field-card .code{font-size:10.5px;font-weight:900;letter-spacing:.14em;color:var(--accent)}
+.field-card h3{font-size:15.5px;margin:4px 0 2px}
+.field-card .tag{font-size:12px;color:var(--sub)}
+.field-card ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.field-card li{font-size:12.5px;color:var(--ink-2);display:flex;gap:6px}
+.field-card li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none;opacity:.7}
+
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -18px 4px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--sub);background:var(--white);
+  border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;cursor:pointer
+}
+.chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+
+.prog{padding:15px 16px;border-left:4px solid var(--accent)}
+.prog h3{font-size:15.5px}
+.prog .meta{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+.pill{font-size:11px;font-weight:700;color:var(--ink-2);background:var(--peach-50);border-radius:999px;padding:4px 9px}
+.pill.accent{background:var(--orange-tint);color:var(--orange-700)}
+.pill.badge{background:var(--mint-tint);color:var(--mint-deep)}
+.prog .goal{font-size:13.5px;color:var(--ink-2);margin:10px 0 0}
+.prog ul{margin:8px 0 0;padding-left:16px;color:var(--sub);font-size:12.5px}
+.prog ul li{margin:2px 0}
+.prog .ask{display:inline-flex;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--orange-700);text-decoration:none}
+.prog .ask::after{content:"→";margin-left:5px}
+
+.content-card{overflow:hidden;padding:0}
+.content-card .ph{position:relative;background:var(--peach-50)}
+.content-card .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.content-card .ph .tile{display:grid;grid-template-columns:1fr 1fr;gap:2px;aspect-ratio:4/3}
+.content-card .ph .tile img{aspect-ratio:auto;height:100%}
+.content-card .body{padding:14px 16px 16px}
+.content-card h3{font-size:15.5px}
+.content-card p{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.made{position:absolute;left:10px;top:10px;background:rgba(253,249,245,.94);color:var(--orange-700);
+  font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px;letter-spacing:.02em}
+.content-card .go{display:inline-flex;margin-top:10px;font-size:12.5px;font-weight:800;color:var(--orange-700);text-decoration:none}
+
+.act{padding:14px 16px;display:grid;grid-template-columns:56px 1fr;gap:12px}
+.act .yr{font-size:12px;font-weight:900;color:var(--orange-700);letter-spacing:-.01em;padding-top:1px}
+.act h3{font-size:14.5px}
+.act .org{font-size:12px;color:var(--sub);margin:3px 0 0}
+.act p{font-size:12.5px;color:var(--ink-2);margin:7px 0 0}
+.act .meta{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+
+.cert-box{padding:16px}
+.cert-box h3{font-size:13px;color:var(--sub);font-weight:800;letter-spacing:.02em}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.badge{font-size:12px;font-weight:700;background:var(--white);border:1px solid var(--line-2);
+  color:var(--ink-2);border-radius:999px;padding:6px 11px}
+.badge.mint{background:var(--mint-tint);border-color:transparent;color:var(--mint-deep)}
+details.more{margin:10px 0 0}
+details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--orange-700);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ "}
+details[open].more summary::before{content:"－ "}
+
+.about-block{padding:16px}
+.about-block h3{font-size:15px}
+.about-block p{font-size:13.5px;color:var(--ink-2);margin:8px 0 0}
+.who{font-size:16px;font-weight:800;margin:0 0 2px}
+.phil{display:flex;flex-direction:column;gap:9px;margin:12px 0 0}
+.phil > div{display:grid;grid-template-columns:26px minmax(0,1fr);gap:9px}
+.phil > div > div{display:block;min-width:0}
+.phil b{font-size:12px;color:var(--orange-700)}
+.phil h4{margin:0;font-size:13.5px}
+.phil p{margin:3px 0 0;font-size:12.5px;color:var(--sub)}
+
+.note{font-size:12px;color:var(--sub);background:var(--peach-50);border-radius:var(--r-sm);padding:11px 13px;margin:12px 0 0}
+
+/* contact */
+.contact-hero{padding:18px}
+.contact-hero h2{font-size:18px}
+.contact-hero p{font-size:13.5px;color:var(--sub);margin:8px 0 0}
+.big-form{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--orange);color:#fff;
+  border-radius:var(--r);padding:16px;margin:14px 0 0;box-shadow:var(--shadow)}
+.big-form .txt{min-width:0}
+.big-form b{display:block;font-size:15px}
+.big-form span{font-size:12px;opacity:.9}
+.big-form .arw{margin-left:auto;font-size:20px}
+.links{display:flex;flex-direction:column;gap:1px;background:var(--line);border-radius:var(--r-sm);overflow:hidden;margin:10px 0 0}
+.links a{display:flex;align-items:center;gap:10px;background:var(--white);padding:13px 14px;text-decoration:none;font-size:13.5px}
+.links a b{font-weight:700}
+.links a span{margin-left:auto;color:var(--faint);font-size:12px}
+.qrbox{display:flex;gap:14px;align-items:center;padding:14px;margin:10px 0 0}
+.qrbox svg{width:104px;height:104px;flex:none;border-radius:8px;background:#fff}
+.qrbox .q{font-size:12px;color:var(--sub)}
+.qrbox .q b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:3px}
+.qrbox .u{font-size:11px;word-break:break-all;color:var(--faint);margin-top:4px}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+footer{margin:26px 0 6px;padding:16px 0 0;border-top:1px solid var(--line);color:var(--faint);font-size:11.5px;text-align:center}
+footer b{color:var(--sub)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <img class="brandmark" src="logo.png" alt="동글샘 로고">
+    <div class="brandtext"><b>동글샘</b><span>새빛공예가 · Lightweaver</span></div>
+    <nav class="topnav" id="topnav" aria-label="주요 메뉴"></nav>
+    <a class="go-contact" href="#contact" data-nav="contact">강의 문의</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ① 소개 -->
+  <section class="view on" id="v-about" aria-labelledby="h-about">
+    <h2 class="sr" id="h-about">동글샘 소개</h2>
+    <div class="hero">
+      <div class="hero-copy">
+      <div class="hero-top">
+        <img class="hero-logo" src="logo.png" alt="동글샘 로고">
+        <div>
+          <p class="eyebrow" style="margin-bottom:2px">동글샘 · 새빛공예가</p>
+          <p class="role" style="margin:0" id="hero-role"></p>
+        </div>
+      </div>
+      <p class="slogan" id="hero-slogan"></p>
+      <p class="identity" id="hero-identity"></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#programs" data-nav="programs">교육 프로그램 보기</a>
+        <a class="btn btn-ghost" href="#contact" data-nav="contact">강의·협업 문의</a>
+      </div>
+      </div>
+      <div class="strip" id="hero-strip"></div>
+    </div>
+
+    <h2 class="sect" style="margin-top:26px">4대 교육 분야</h2>
+    <div class="grid two" id="fields"></div>
+
+    <h2 class="sect" style="margin-top:26px">주요 자격</h2>
+    <div class="grid two" id="certs"></div>
+
+    <h2 class="sect" style="margin-top:26px">상세 소개</h2>
+    <div class="card about-block">
+      <p class="who" id="who"></p>
+      <p id="intro1"></p>
+      <p id="intro2"></p>
+      <p class="role" id="aud"></p>
+      <div class="phil" id="phil"></div>
+      <details class="more"><summary>지역</summary><p id="region" style="color:var(--sub);font-size:12.5px"></p></details>
+    </div>
+    <p class="note" id="about-note"></p>
+  </section>
+
+  <!-- ② 프로그램 -->
+  <section class="view" id="v-programs" aria-labelledby="h-programs">
+    <h2 class="sect" id="h-programs">교육 프로그램</h2>
+    <p class="lead">지금 의뢰하실 수 있는 대표 프로그램입니다. 대상과 차시는 협의해 조정합니다.</p>
+    <div class="chips" id="prog-chips" role="group" aria-label="분야 필터"></div>
+    <div class="grid two" id="programs"></div>
+    <p class="note" id="prog-note"></p>
+  </section>
+
+  <!-- ③ 콘텐츠 -->
+  <section class="view" id="v-contents" aria-labelledby="h-contents">
+    <h2 class="sect" id="h-contents">콘텐츠 포트폴리오</h2>
+    <p class="lead">현장에서 만든 교육 콘텐츠입니다. 사진과 제작 주체가 확인된 것부터 차례로 올립니다.</p>
+    <div class="grid two" id="contents" style="margin-top:14px"></div>
+    <p class="note" id="prep-note"></p>
+    <p class="note" id="np-note"></p>
+  </section>
+
+  <!-- ④ 활동 -->
+  <section class="view" id="v-activity" aria-labelledby="h-activity">
+    <h2 class="sect" id="h-activity">교육 활동</h2>
+    <p class="lead">최근 현장을 대표 사례로 정리했습니다. 정확한 날짜와 횟수는 기관 문의 시 안내드립니다.</p>
+    <div class="grid" id="acts" style="margin-top:14px"></div>
+    <p class="note" id="act-note"></p>
+  </section>
+
+  <!-- ⑤ 문의 -->
+  <section class="view" id="v-contact" aria-labelledby="h-contact">
+    <div class="card contact-hero">
+      <h2 id="h-contact">강의·협업 문의</h2>
+      <p>기관명, 대상, 인원, 희망 일정, 원하는 분야를 남겨 주시면 확인 후 답변드립니다.</p>
+      <a class="big-form" id="form-link" href="#" target="_blank" rel="noopener">
+        <div class="txt"><b>문의 폼 작성하기</b><span>구글 폼으로 1분이면 됩니다</span></div>
+        <span class="arw" aria-hidden="true">›</span>
+      </a>
+      <div class="links" id="channels"></div>
+      <div class="links" id="sitelinks"></div>
+    </div>
+
+    <div class="card qrbox">
+      <div id="qr"></div>
+      <div class="q">
+        <b>명함 QR</b>
+        이 QR을 찍으면 홈페이지가 열립니다. 명함·현수막·수업 자료에 그대로 쓰실 수 있습니다.
+        <div class="u" id="qr-url"></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="save-vcf" type="button">연락처 저장</button>
+      <button class="btn btn-ghost" id="share-btn" type="button">공유하기</button>
+    </div>
+    <p class="note">문의는 구글 폼과 이메일로 받습니다. 폼에 남겨 주시면 확인 후 순서대로 답변드립니다.</p>
+    <footer>
+      <b>동글샘 · 새빛공예가 (Lightweaver)</b><br>
+      <span id="foot"></span>
+    </footer>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar" aria-label="메뉴"></nav>
+
+<script src="dgqr.js"></script>
+<script>
+const D = {"version":"2차 개편 미리보기 v1","updated":"2026년 12월","profile":{"displayName":"동글샘","sub":"새빛공예가","subEn":"Lightweaver","realNameLabel":"동글샘(박은미)","role":"교육강사 · 교육기획자 · 교육 콘텐츠 개발자","region":"의정부 · 경기 북부 중심","identity":"현장에서 만난 수업을, 다시 쓸 수 있는 교육 프로그램과 콘텐츠로 만드는 강사","slogan":["놀이로 연결하고,","환경을 생각하며,","배움을 디자인합니다."],"intro":"놀이와 환경, 공예와 콘텐츠를 잇는 교육강사입니다. 초등 돌봄교실의 놀이체육부터 중학교 세계시민교육, 성인 장애인 환경공예까지 현장에서 만난 사람들과 함께 배워 왔습니다.","introMore":"버려진 것에 새빛을 더하는 새활용 공예와, 현장의 경험을 다시 누군가의 수업으로 바꾸는 놀이교육 카드 51종처럼 — 저는 배움을 '쓸 수 있는 것'으로 만듭니다. 유아부터 시니어까지, 교실과 지역사회 어디서든 함께 놀며 배우는 시간을 설계합니다.","audiences":["유아","초등","중·고등","특수학급","성인 장애인","성인·학부모","시니어","교육강사","지역 공동체"],"email":"namiya79@naver.com","webUrl":"https://jyem1979.github.io/donggeul-brand/","formUrl":"https://docs.google.com/forms/d/e/1FAIpQLSeBpfAwJNAWS2458VF0ZiPQaU7iyH2BD2CbM97EgUhA5QuLyQ/viewform","formFieldEntry":"1007137915","philosophy":[{"n":"01","title":"놀이는 사람을 잇는 가장 오래된 언어","body":"설명보다 함께 몸을 움직이는 시간이 오래 남습니다. 전래놀이부터 협동놀이까지, 관계가 만들어지는 놀이를 고릅니다."},{"n":"02","title":"환경은 가르침이 아니라 생활에서","body":"분리배출과 순환경제를 생활 속 장면으로 풀어, 오늘 바로 해볼 수 있는 실천으로 이어지게 합니다."},{"n":"03","title":"버려진 것에서 새빛을 찾는 공예","body":"바다유리, 커피박, 양말목, 폐섬유. 재료를 다시 바라보는 손끝의 경험이 자원을 보는 눈을 바꿉니다."},{"n":"04","title":"현장의 경험을 콘텐츠로","body":"수업에서 다듬어진 활동을 카드·워크북·툴킷으로 만들어, 다른 강사의 수업에서도 다시 살아나게 합니다."}],"channels":[{"platform":"인스타그램","purpose":"새활용 연구·작품","handle":"@jyem_79","url":"https://www.instagram.com/jyem_79/"},{"platform":"인스타그램","purpose":"놀이수업·엄마샘","handle":"@1979eunmi_edu","url":"https://www.instagram.com/1979eunmi_edu/"}],"links":[{"name":"놀이교육 카드 51종","desc":"카드 소개와 QR 놀이 영상","url":"https://jyem1979.github.io/play-cards-50/"},{"name":"동글마을 에코 대모험","desc":"분리배출·SDGs 환경 게임","url":"https://jyem1979.github.io/donggeul-eco-game/"}],"heroStrip":[{"src":"card_one.jpg","alt":"놀이교육 카드 한 장","cap":"놀이교육 카드 51종"},{"src":"craft-yangmal.jpg","alt":"새활용 공예 작품","cap":"새활용·융합공예"},{"src":"eco_hero.jpg","alt":"동글마을 에코 대모험","cap":"동글마을 에코 대모험"}]},"fields":[{"code":"ECO","name":"환경·세계시민교육","tagline":"지속가능한 내일을 함께 배웁니다.","programs":["환경·기후·자원순환교육","세계시민교육과 SDGs","어린이 경제교육·지속가능한 소비·환경진로"]},{"code":"PLAY","name":"놀이·공동체교육","tagline":"놀이로 사람과 사람을 연결합니다.","programs":["전래·창의·세계놀이","음악놀이·놀이체육","소통·협동·공동체 놀이"]},{"code":"CRAFT","name":"융합공예·새활용","tagline":"버려진 것에 새빛을 더합니다.","programs":["자원순환·새활용 공예","생활·섬유·가죽공예와 수선","시니어·장애인 맞춤형 놀이공예"]},{"code":"CONTENTS","name":"교육콘텐츠 기획·개발","tagline":"현장의 경험을 쓸 수 있는 콘텐츠로.","programs":["놀이카드·교육용 교구 활용교육","AI·디지털콘텐츠·미디어 리터러시·진로탐색","강사 역량 강화·교육 프로그램 기획"]}],"certs":[{"kind":"자격증","name":"전래놀이지도사 1급","main":true},{"kind":"자격증","name":"세계문화지도사","main":true},{"kind":"자격증","name":"놀이체육지도사","main":true},{"kind":"자격증","name":"자원순환지도사","main":true},{"kind":"자격증","name":"새활용 섬유인형공예","main":true},{"kind":"교육 이수","name":"기후안내인 양성(수료)","main":true},{"kind":"자격증","name":"기후길라잡이","main":true},{"kind":"자격증","name":"업사이클링 지도사 1급","main":true},{"kind":"자격증","name":"사회복지사","main":true},{"kind":"교육 이수","name":"장애인평생교육강사","main":true},{"kind":"자격증","name":"실버인지놀이지도사 1급","main":true},{"kind":"자격증","name":"보드게임지도사 1급","main":true},{"kind":"자격증","name":"유리공예지도사","main":false},{"kind":"자격증","name":"가죽공예지도사","main":false},{"kind":"자격증","name":"초등수학지도사 1급","main":false},{"kind":"자격증","name":"AI디지털 자서전 지도사 2급","main":true},{"kind":"자격증","name":"캔바디지털콘텐츠강사 2급","main":true},{"kind":"자격증","name":"장애인식개선교육지도사","main":false},{"kind":"교육 이수","name":"주민자치 퍼실리테이터","main":false},{"kind":"자격증","name":"음악심리상담사 1급","main":false},{"kind":"자격증","name":"정보처리기사","main":false}],"programs":[{"code":"ECO","name":"어린이 경제교육·지속가능한 소비·환경진로","target":"초등 · 중학생 · 고등학생","time":"1~4차시 · 협의","goal":"경제의 기본 개념과 소비·저축·기부를 놀이로 익히고, 내 아이디어로 작은 사업을 설계해 봅니다. 내 소비가 환경과 사람에게 어떤 영향을 주는지 알고, 지속가능한 선택 기준을 세웁니다.","activities":["시장놀이","용돈 계획 세우기","모둠별 사업 아이디어 발표","가상 투자·판매 체험","기부·나눔 토론","물건의 여행 따라가기"],"badges":["학교 사업 운영 사례"]},{"code":"ECO","name":"환경·기후·자원순환교육","target":"초등 · 중학생 · 고등학생 · 성인 · 시니어","time":"1~2차시 · 협의","goal":"분리배출과 자원순환의 원리를 알고 교실·가정에서 바로 실천할 행동을 정합니다. 기후위기의 원인과 우리 지역의 영향을 데이터로 읽고, 순환경제의 대안을 찾습니다.","activities":["쓰레기 분해 시간 맞히기","분리배출 실습","자원순환 퀴즈·룰렛","새활용 소품 만들기","기후 그래프 읽기","탄소발자국 계산"],"badges":[]},{"code":"ECO","name":"세계시민교육과 SDGs","target":"중학생 · 고등학생 · 성인 · 시니어 · 세대통합","time":"1~2차시 · 협의","goal":"지속가능발전목표(SDGs)를 일상과 연결해, 세계시민으로서의 책임과 행동을 찾습니다. 내가 선택하지 않은 '출발선'을 체험으로 이해하고, 공정함에 대한 자기 생각을 세웁니다.","activities":["SDGs 17개 목표 카드 매칭","룰렛 퀴즈","지구촌 문제 사례 토론","우리 동네 실천 프로젝트 설계","출발선 게임","자원 분배 활동"],"badges":["공동 진행"]},{"code":"PLAY","name":"전래·창의·세계놀이","target":"유아 · 초등 · 시니어","time":"1~2차시 · 협의","goal":"옛 놀이의 규칙과 리듬을 몸으로 익히며 함께 노는 즐거움을 회복합니다. 다른 나라의 놀이를 통해 문화의 다양성을 경험하고, 놀이를 새로 바꾸는 창의성을 기릅니다.","activities":["고무줄·딱지·제기·실뜨기·강강술래","놀이 규칙 함께 만들기","세대가 함께하는 전래놀이 대회","세계 여러 나라 놀이 체험","놀이 규칙 바꾸기","우리 반 놀이 만들기·이름 붙이기"],"badges":[]},{"code":"PLAY","name":"음악놀이·놀이체육","target":"유아 · 초등","time":"1~2차시 · 협의","goal":"신체활동과 음악을 함께 써서 에너지를 발산하고 협동심을 기릅니다.","activities":["리듬 악기 합주","음악에 맞춘 신체활동","팀 협동 게임","파라슈트 놀이"],"badges":[]},{"code":"PLAY","name":"소통·협동·공동체 놀이","target":"초등 · 중학생 · 청소년 · 특수학급 · 성인 장애인 · 시니어","time":"1~2차시 · 협의","goal":"말보다 몸으로 먼저 만나며 관계를 만들고, 갈등을 푸는 방법을 함께 찾습니다. 나이와 관계없이 한자리에서 어울리는 놀이를 통해 지역 공동체의 연결을 만듭니다.","activities":["이름 기억 놀이","신뢰 활동","협동 미션","갈등 상황 역할극","우리 반 약속 만들기","세대 짝꿍 놀이"],"badges":[]},{"code":"CRAFT","name":"자원순환·새활용 공예","target":"초등 · 성인 · 시니어","time":"2차시 · 협의","goal":"버려지는 재료를 다시 쓰는 경험으로 자원을 보는 눈을 바꿉니다.","activities":["재료 탐색","양말목·커피박·폐섬유 소품 만들기","재료의 여행 이야기 나누기"],"badges":[]},{"code":"CRAFT","name":"생활·섬유·가죽공예와 수선","target":"중학생 · 성인 · 학부모 · 시니어 · 지역 주민","time":"2~4차시 · 협의","goal":"생활에 바로 쓰는 소품을 만들며 소재와 기법을 섞어 보는 즐거움을 경험합니다. 바느질과 가죽 다루기의 기초를 익혀 직접 쓸 수 있는 작품을 완성합니다.","activities":["소재 결합 실험","생활소품 제작(파우치·트레이·모빌)","마무리·포장과 나눔","바느질 기초","커피자루·청바지 소재 파우치","가죽 카드지갑·키링 만들기"],"badges":[]},{"code":"CRAFT","name":"시니어·장애인 맞춤형 놀이공예","target":"성인 장애인 · 시니어","time":"회차 협의","goal":"재료를 만지고 완성하는 성취를 통해 자립과 일상의 즐거움을 함께 키웁니다. 손을 쓰는 활동으로 기억과 집중을 자극하고, 완성품으로 성취감을 나눕니다.","activities":["재료 탐색과 손 근육 활동","단계별 작품 만들기","작품 전시·나눔","양말목 엮기","색기억 놀이와 공예","작품 이야기 나누기"],"badges":[]},{"code":"CONTENTS","name":"놀이카드·교육용 교구 활용교육","target":"초등 · 학부모 · 교육강사","time":"2차시 · 협의","goal":"놀이교육 카드로 누구나 바로 놀이를 진행할 수 있게 합니다.","activities":["카드 구성 익히기","영역별 놀이 시연","카드로 수업 설계하기","QR 영상 활용"],"badges":[]},{"code":"CONTENTS","name":"AI·디지털콘텐츠·미디어 리터러시·진로탐색","target":"중학생 · 고등학생 · 성인","time":"1~2차시 · 협의","goal":"AI와 미디어를 비판적으로 읽고 책임 있게 쓰는 태도를 기릅니다.","activities":["가짜 정보 찾기","AI 이미지·글의 한계 토론","미디어 제작 실습","윤리 규칙 만들기"],"badges":[]},{"code":"CONTENTS","name":"강사 역량 강화·교육 프로그램 기획","target":"교육강사 · 기관 담당자","time":"4~8차시 · 협의","goal":"현장 경험을 교육과정으로 바꾸는 기획 방법을 함께 만듭니다.","activities":["요구 분석","학습목표·차시 설계","교안·활동지 제작","시연과 피드백"],"badges":["의뢰 범위 협의"]}],"contents":[{"title":"놀이교육 카드 51종","made":"개인 제작","role":"기획·개발·디자인","state":"완성(인쇄 시제본)","copy":"현장 경험으로 만든 양면 놀이교육 카드 51종. 영역별로 나누고 카드마다 QR 영상으로 놀이 방법을 확인할 수 있습니다.","photos":["card_contact.jpg"],"link":"https://jyem1979.github.io/play-cards-50/","linkLabel":"카드 소개 보기"},{"title":"동글마을 에코 대모험","made":"개인 제작","role":"기획·개발","state":"완성(웹 배포)","copy":"분리배출 대작전과 SDGs 보물찾기 두 가지 게임으로 구성한 환경교육 웹 콘텐츠입니다.","photos":["eco_hero.jpg"],"link":"https://jyem1979.github.io/donggeul-eco-game/","linkLabel":"게임 해보기"},{"title":"새활용·융합공예 작품(8소재)","made":"개인 제작","role":"제작·수업 진행","state":"수업 활용 중","copy":"바다유리, 커피자루, 청바지, 양말목, 사시코 등 버려지는 소재를 다시 쓰는 새활용·융합공예 작품입니다.","photos":["craft-yangmal.jpg","craft-seaglass.jpg","craft-denim.jpg","craft-coffee.jpg"],"link":"","linkLabel":"자세히 보기"}],"activities":[{"year":"2026","org":"학교 돌봄교실","title":"초등 돌봄교실 음악·전래놀이 연간 프로그램","target":"초등","copy":"음악놀이와 전래놀이를 회차별 주제로 묶어 연간 운영합니다.","badges":["진행 중"]},{"year":"2026","org":"효자초등학교","title":"어린이 CEO 아카데미","target":"초등학생","copy":"경제·자원순환·지속가능한 소비를 놀이로 익히는 과정에 전체 참여하고, 그중 일부 수업은 주강사로 진행했습니다.","badges":[]},{"year":"2026","org":"경민여자중학교","title":"세계시민교육 · ESG 그린잡 환경진로체험","target":"중학생","copy":"불평등과 공정한 기회를 체험으로 다루는 세계시민교육과, 기후위기 시대의 환경 분야 진로를 탐색하는 ESG 그린잡 수업을 진행했습니다.","badges":[]},{"year":"2026","org":"의정부여자중학교","title":"공동체 놀이 · 손공방","target":"중학생","copy":"말보다 몸으로 먼저 만나며 관계를 만드는 놀이 수업과, 손으로 완성하는 공예 수업을 함께 진행했습니다.","badges":[]},{"year":"2026","org":"동두천 장애인작업장 · 세움자립센터","title":"성인 장애인 환경·새활용 공예","target":"성인 장애인","copy":"버려지는 재료를 다시 쓰는 환경공예와 커피자루 새활용 공예를 진행했습니다.","badges":[]},{"year":"2026","org":"신곡노인복지관","title":"시니어 인지활동 · 놀이 · 공예","target":"시니어","copy":"양말목 공예와 전래놀이를 한 자리에서 함께 진행했습니다.","badges":[]},{"year":"2026","org":"도시교육재단 '우리사이'","title":"세대공감 세계시민교육 ‘우리사이’","target":"세대통합(성인·시니어)","copy":"세대가 서로의 경험을 나누며 지구촌 문제를 함께 바라봤습니다.","badges":[]},{"year":"2026","org":"도시교육재단 '따로 또 같이'","title":"힐링 프로그램 기획 · 퍼실리테이션","target":"","copy":"힐링 프로그램을 기획하고 진행(퍼실리테이션)을 맡았습니다.","badges":["공동기획"]},{"year":"2026","org":"경기북부일자리재단","title":"창의융합과정","target":"","copy":"경기북부일자리재단 창의융합과정에서 환경과 놀이를 주제로 수업을 진행했습니다.","badges":[]},{"year":"2026","org":"경민중학교","title":"AI 진로탐색 프로그램","target":"중학교 3학년","copy":"AI를 주제로 진로를 탐색하는 프로그램 강의를 진행했습니다.","badges":[]},{"year":"2025~2026","org":"배영초 · 호동초 · 호암초 · 중앙초","title":"학교형 어린이 CEO 아카데미","target":"초등학생","copy":"네 개 초등학교의 정규 수업 시간에 진행한 어린이 경제교육·지속가능한 소비 과정입니다.","badges":[]},{"year":"2024~2026","org":"경민IT고등학교","title":"진로·미디어교육, 북토크","target":"고등학생","copy":"진로 탐색과 미디어 리터러시 수업, 책을 매개로 한 북토크를 진행했습니다.","badges":[]},{"year":"2024~현재","org":"흥선에코리움","title":"지역 환경교육 · 옷장 수선살롱","target":"성인·지역 주민","copy":"흥선에코리움 리본지기로 활동하며 환경 업사이클링 교육과 수선·재사용 수업을 진행하고 있습니다.","badges":["진행 중"]},{"year":"2023~2024","org":"경의초 · 부용중 · 의정부초 특수학급","title":"특수학급 맞춤 놀이·독서 수업","target":"특수학급(초·중등)","copy":"특수학급에서 전래놀이와 독서 활동을 정기로 진행했습니다.","badges":[]}],"notices":{"about":"학교 교실부터 복지관, 지역 축제 현장까지 — 유아부터 시니어까지 만나 온 수업이 지금의 프로그램이 되었습니다. 대표 활동은 '교육 활동'에서 보실 수 있습니다.","preparing":"어린이 CEO 교재, 시니어 AI 자서전·컬러링북, 교육용 보드게임, 교육 툴킷, AI 그림책·세계시민 동화, 새활용 공예 키트는 사진과 제작 주체를 확인한 뒤 차례로 올립니다.","notPublic":"수업 자료, 판매용 카드 원본, 교안·활동지, 보드게임 설명서는 공개하지 않습니다. 대표 사진과 소개만 보여 드립니다.","activityNote":"대표 활동만 보여 드립니다. 그 밖의 활동과 세부 일정은 문의 시 자세히 안내드립니다.","programNote":"2027년 자격증 과정 3종은 개설이 확정되기 전까지 소개하지 않습니다."}};
+
+const NAV = [
+  {id:'about',    label:'소개',   icon:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/>'},
+  {id:'programs', label:'프로그램', icon:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'},
+  {id:'contents', label:'콘텐츠', icon:'<path d="M12 4 3.5 8.5 12 13l8.5-4.5L12 4Z"/><path d="M3.5 12.5 12 17l8.5-4.5"/><path d="M3.5 16.5 12 21l8.5-4.5"/>'},
+  {id:'activity', label:'활동',   icon:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M9 14.5l2 2 4-4"/>'},
+  {id:'contact',  label:'문의',   icon:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M9 11h6M9 14.5h4"/>'}
+];
+const ACCENT = {ECO:'var(--mint)', PLAY:'var(--orange)', CRAFT:'var(--coral)', CONTENTS:'var(--plum)'};
+const ACCENT_HEX = {ECO:'#6FA39A', PLAY:'#D96B43', CRAFT:'#D45D63', CONTENTS:'#8C6A86'};
+
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- nav ---------- */
+function buildNav(){
+  el('tabbar').innerHTML = NAV.map(n =>
+    `<button type="button" data-nav="${n.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${n.icon}</svg><span>${n.label}</span></button>`).join('');
+  el('topnav').innerHTML = NAV.map(n => `<button type="button" data-nav="${n.id}">${n.label}</button>`).join('');
+}
+function show(id, push){
+  if(!document.getElementById('v-'+id)) id = 'about';
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-'+id));
+  document.querySelectorAll('[data-nav]').forEach(b => {
+    if(b.tagName === 'BUTTON') b.setAttribute('aria-current', b.dataset.nav === id ? 'true' : 'false');
+  });
+  if(push !== false && location.hash !== '#'+id) history.replaceState(null, '', '#'+id);
+  window.scrollTo({top:0});
+  const chips = el('prog-chips'); if(chips) chips.scrollLeft = 0;
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-nav]');
+  if(!t) return;
+  e.preventDefault();
+  show(t.dataset.nav);
+});
+
+/* ---------- about ---------- */
+function renderAbout(){
+  const p = D.profile;
+  el('hero-role').textContent = p.role;
+  el('hero-slogan').innerHTML = p.slogan.map((s,i) => i === 2 ? `<em>${esc(s)}</em>` : esc(s)).join('<br>');
+  el('hero-identity').textContent = p.identity;
+  el('hero-strip').innerHTML = p.heroStrip.map(h =>
+    `<figure><img src="${h.src}" alt="${esc(h.alt)}" loading="lazy"><figcaption>${esc(h.cap)}</figcaption></figure>`).join('');
+
+  el('fields').innerHTML = D.fields.map(f => `
+    <article class="card field-card" style="--accent:${ACCENT_HEX[f.code]}">
+      <div class="code">${f.code}</div>
+      <h3>${esc(f.name)}</h3>
+      <div class="tag">${esc(f.tagline)}</div>
+      <ul>${f.programs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    </article>`).join('');
+
+  const byKind = k => D.certs.filter(c => c.kind === k && c.main);
+  const rest = D.certs.filter(c => !c.main);
+  el('certs').innerHTML = `
+    <div class="card cert-box">
+      <h3>자격증</h3>
+      <div class="badges">${byKind('자격증').map(c => `<span class="badge">${esc(c.name)}</span>`).join('')}</div>
+    </div>
+    <div class="card cert-box">
+      <h3>교육 수료·이수</h3>
+      <div class="badges">${byKind('교육 이수').map(c => `<span class="badge mint">${esc(c.name)}</span>`).join('')}</div>
+      <details class="more"><summary>그 밖에 보유한 자격 ${rest.length}종</summary>
+        <div class="badges">${rest.map(c => `<span class="badge">${esc(c.name)}</span>`).join('')}</div>
+      </details>
+    </div>`;
+
+  el('who').textContent = p.realNameLabel;
+  el('intro1').textContent = p.intro;
+  el('intro2').textContent = p.introMore;
+  el('aud').textContent = '교육 대상 · ' + p.audiences.join(' · ');
+  el('phil').innerHTML = p.philosophy.map(x =>
+    `<div><b>${x.n}</b><div><h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></div></div>`).join('');
+  el('region').textContent = p.region;
+  el('about-note').textContent = D.notices.about;
+}
+
+/* ---------- programs ---------- */
+function renderPrograms(){
+  const codes = ['전체', ...D.fields.map(f => f.code)];
+  el('prog-chips').innerHTML = codes.map((c,i) =>
+    `<button class="chip" type="button" data-field="${c}" aria-pressed="${i===0}">${c === '전체' ? '전체' : c}</button>`).join('');
+  el('prog-note').textContent = D.notices.programNote;
+  drawPrograms('전체');
+  el('prog-chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    el('prog-chips').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    drawPrograms(b.dataset.field);
+    if(b.dataset.field === '전체') el('prog-chips').scrollLeft = 0;
+    else b.scrollIntoView({inline:'center', block:'nearest'});
+  });
+}
+function drawPrograms(field){
+  const list = D.programs.filter(p => field === '전체' || p.code === field);
+  el('programs').innerHTML = list.map(p => `
+    <article class="card prog" style="--accent:${ACCENT_HEX[p.code]}">
+      <div class="code" style="font-size:10.5px;font-weight:900;letter-spacing:.14em;color:${ACCENT_HEX[p.code]}">${p.code}</div>
+      <h3>${esc(p.name)}</h3>
+      <div class="meta">
+        <span class="pill">${esc(p.target)}</span>
+        ${p.time ? `<span class="pill">${esc(p.time)}</span>` : ''}
+        ${p.badges.map(b => `<span class="pill badge">${esc(b)}</span>`).join('')}
+      </div>
+      <p class="goal">${esc(p.goal)}</p>
+      <ul>${p.activities.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+      <a class="ask" href="${formLink(p.name)}" target="_blank" rel="noopener">이 프로그램 문의</a>
+    </article>`).join('');
+}
+
+/* ---------- contents ---------- */
+function renderContents(){
+  el('contents').innerHTML = D.contents.map(c => {
+    const ph = c.photos.length > 1
+      ? `<div class="tile">${c.photos.slice(0,4).map(s => `<img src="${s}" alt="${esc(c.title)}" loading="lazy">`).join('')}</div>`
+      : `<img src="${c.photos[0]}" alt="${esc(c.title)}">`;
+    return `<article class="card content-card">
+      <div class="ph">${ph}</div>
+      <div class="body">
+        <h3>${esc(c.title)}</h3>
+        <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <span class="pill accent">${esc(c.made)}</span>
+          <span class="pill">역할 · ${esc(c.role)}</span>${c.state ? `<span class="pill">${esc(c.state)}</span>` : ''}
+        </div>
+        <p>${esc(c.copy)}</p>
+        ${c.link ? `<a class="go" href="${c.link}" target="_blank" rel="noopener">${esc(c.linkLabel)} →</a>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+  el('prep-note').textContent = D.notices.preparing;
+  el('np-note').textContent = D.notices.notPublic;
+}
+
+/* ---------- activity ---------- */
+function renderActs(){
+  el('acts').innerHTML = D.activities.map(a => `
+    <article class="card act">
+      <div class="yr">${esc(a.year)}</div>
+      <div>
+        <h3>${esc(a.title)}</h3>
+        <div class="org">${esc(a.org)}</div>
+        ${a.copy ? `<p>${esc(a.copy)}</p>` : ''}
+        <div class="meta">
+          ${a.target ? `<span class="pill">${esc(a.target)}</span>` : ''}
+          ${a.badges.map(b => `<span class="pill badge">${esc(b)}</span>`).join('')}
+        </div>
+      </div>
+    </article>`).join('');
+  el('act-note').textContent = D.notices.activityNote;
+}
+
+/* ---------- contact ---------- */
+function formLink(program){
+  const p = D.profile;
+  if(!program) return p.formUrl;
+  return p.formUrl + '?usp=pp_url&entry.' + p.formFieldEntry + '=' + encodeURIComponent(program);
+}
+function renderContact(){
+  const p = D.profile;
+  el('form-link').href = p.formUrl;
+  el('channels').innerHTML =
+    `<a href="mailto:${esc(p.email)}"><b>이메일</b><span>${esc(p.email)}</span></a>` +
+    p.channels.map(c => `<a href="${c.url}" target="_blank" rel="noopener"><b>${esc(c.platform)}</b><span>${esc(c.handle)} · ${esc(c.purpose)}</span></a>`).join('');
+  el('sitelinks').innerHTML = p.links.map(l =>
+    `<a href="${l.url}" target="_blank" rel="noopener"><b>${esc(l.name)}</b><span>${esc(l.desc)}</span></a>`).join('');
+  el('qr-url').textContent = p.webUrl.replace(/^https?:\/\//, '');
+  el('foot').textContent = p.region + ' · ' + D.updated;
+  drawQR(p.webUrl);
+  el('save-vcf').addEventListener('click', saveVcf);
+  el('share-btn').addEventListener('click', share);
+}
+function drawQR(text){
+  try{
+    const m = window.DGQR.matrix(text, 'M');
+    const n = m.length, q = 2, size = n + q*2;
+    let d = '';
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(m[y][x]) d += `M${x+q} ${y+q}h1v1h-1z`;
+    el('qr').innerHTML = `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="홈페이지 QR 코드" shape-rendering="crispEdges">
+      <rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#262120"/></svg>`;
+  }catch(e){ el('qr').textContent = ''; }
+}
+function vcardText(){
+  const p = D.profile;
+  const L = ['BEGIN:VCARD','VERSION:3.0'];
+  L.push('N:;' + p.realNameLabel + ';;;');
+  L.push('FN:' + p.displayName + ' (' + p.sub + ')');
+  L.push('ORG:동글샘 · 새빛공예가');
+  L.push('TITLE:' + p.role);
+  L.push('EMAIL;TYPE=INTERNET:' + p.email);
+  L.push('URL:' + p.webUrl);
+  p.channels.forEach(c => L.push('URL:' + c.url));
+  p.links.forEach(l => L.push('URL:' + l.url));
+  L.push('ADR;TYPE=WORK:;;' + p.region + ';;;;');
+  L.push('NOTE:' + p.slogan.join(' ') + ' / 놀이·환경·새활용·교육콘텐츠');
+  L.push('CATEGORIES:교육강사,놀이교육,환경교육,새활용공예,교육콘텐츠');
+  L.push('END:VCARD');
+  return L.join('\r\n') + '\r\n';
+}
+function saveVcf(){
+  try{
+    const blob = new Blob([vcardText()], {type:'text/vcard;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'donggeul-saem.vcf';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+  }catch(e){}
+}
+function share(){
+  const p = D.profile;
+  const data = {title:'동글샘 · 새빛공예가', text:'놀이로 연결하고, 환경을 생각하며, 배움을 디자인합니다.', url:p.webUrl};
+  if(navigator.share){ navigator.share(data).catch(()=>{}); return; }
+  if(navigator.clipboard){ navigator.clipboard.writeText(p.webUrl).then(()=>{
+    const b = el('share-btn'); const t = b.textContent; b.textContent = '주소를 복사했어요'; setTimeout(()=>b.textContent=t, 1600);
+  }).catch(()=>{}); }
+}
+
+buildNav();
+renderAbout(); renderPrograms(); renderContents(); renderActs(); renderContact();
+show((location.hash || '#about').slice(1), false);
+window.addEventListener('hashchange', () => show(location.hash.slice(1), false));
+</script>
+</body>
+</html>
