@@ -419,18 +419,20 @@ function renderAbout(){
 
   const byKind = k => D.certs.filter(c => c.kind === k && c.main);
   const rest = D.certs.filter(c => !c.main);
+  const certMain = byKind('자격증');
+  const certEdu = byKind('교육 이수');
   el('certs').innerHTML = `
-    <div class="card cert-box">
+    ${certMain.length ? `<div class="card cert-box">
       <h3>자격증</h3>
-      <div class="badges">${byKind('자격증').map(c => `<span class="badge">${esc(c.name)}</span>`).join('')}</div>
-    </div>
-    <div class="card cert-box">
+      <div class="badges">${certMain.map(c => `<span class="badge">${esc(c.name)}</span>`).join('')}</div>
+    </div>` : ''}
+    ${(certEdu.length || rest.length) ? `<div class="card cert-box">
       <h3>교육 수료·이수</h3>
-      <div class="badges">${byKind('교육 이수').map(c => `<span class="badge mint">${esc(c.name)}</span>`).join('')}</div>
-      <details class="more"><summary>그 밖에 보유한 자격 ${rest.length}종</summary>
+      ${certEdu.length ? `<div class="badges">${certEdu.map(c => `<span class="badge mint">${esc(c.name)}</span>`).join('')}</div>` : ''}
+      ${rest.length ? `<details class="more"><summary>그 밖에 보유한 자격 ${rest.length}종</summary>
         <div class="badges">${rest.map(c => `<span class="badge">${esc(c.name)}</span>`).join('')}</div>
-      </details>
-    </div>`;
+      </details>` : ''}
+    </div>` : ''}`;
 
   el('who').textContent = p.realNameLabel;
   el('intro1').textContent = p.intro;
